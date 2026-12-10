@@ -111,7 +111,7 @@ class Authenticator(t.NamedTuple):
 
 
 @contextlib.contextmanager
-def _open_devices() -> t.Iterator[list[t.Any]]:
+def _open_devices() -> t.Generator[list[t.Any], None, None]:
     """
     Open every connected FIDO2 HID device and close them all again afterwards.
     """
@@ -164,7 +164,7 @@ def describe_authenticators() -> list[Authenticator]:
 
 
 @contextlib.contextmanager
-def _hmac_secret_authenticator() -> t.Iterator[t.Any]:
+def _hmac_secret_authenticator() -> t.Generator[t.Any, None, None]:
     """
     Yield a Ctap2 handle for the first connected authenticator that speaks hmac-secret.
 
@@ -219,7 +219,7 @@ def _shared_secret(ctap: t.Any) -> tuple[t.Any, t.Any, bytes]:
 
 
 @contextlib.contextmanager
-def _touch_deadline(timeout: float, cancel: threading.Event | None = None) -> t.Iterator[threading.Event]:
+def _touch_deadline(timeout: float, cancel: threading.Event | None = None) -> t.Generator[threading.Event, None, None]:
     """
     Cancel the pending CTAP request if the user does not touch the key in time.
 
