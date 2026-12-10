@@ -1,13 +1,14 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.12.4,<0.13"]
+build-backend = "uv_build"
 
 [project]
 name = "2fas"
 description = 'Unofficial implementation of 2fas for Python (as a CLI tool)'
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "MIT"
+license-files = ["LICENSE"]
 keywords = []
 authors = [
     { name = "Robin van der Noord", email = "robinvandernoord@gmail.com" },
@@ -15,7 +16,6 @@ authors = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -56,13 +56,23 @@ dev = [
 [project.scripts]
 2fas = "twofas.cli:app"
 
+[dependency-groups]
+# what CI (.github/workflows/checks.yml) and `uv sync` install
+dev = [
+    "pytest",
+    "ruff",
+    "ty",
+    "vommit>=0.10,<1",
+]
+
 [project.urls]
 Documentation = "https://github.com/robinvandernoord/2fas-python#readme"
 Issues = "https://github.com/robinvandernoord/2fas-python/issues"
 Source = "https://github.com/robinvandernoord/2fas-python"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/twofas"]
+[tool.uv.build-backend]
+# the distribution is called "2fas", which is not a valid module name
+module-name = "twofas"
 
 [tool.vommit]
 allow_breaking_bang = true
@@ -158,7 +168,7 @@ strict = true
 exclude = ["venv", ".bak"]
 
 [tool.ruff]
-target-version = "py311"
+target-version = "py312"
 line-length = 120
 extend-exclude = ["*.bak/", "venv*/", "tests/"]
 
